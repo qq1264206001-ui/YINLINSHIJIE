@@ -37,7 +37,13 @@ internal class AppUpdates(private val host:Activity) {
         // 更新完成后只回收本应用此前已核验、已安装的缓存副本。
         val code=self.longVersionCode
         val dir=folder
+        val cache=host.cacheDir
         Thread({
+            // 进程在合成期间被系统回收时，finally 不会执行。只处理已过期的更新临时文件。
+            val stale=System.currentTimeMillis()-3_600_000L
+            val owned=Regex("""(?:patch-[0-9]+[.]gz|new-[0-9]+[.]apk)""")
+            cache.listFiles()?.filter { it.isFile && owned.matches(it.name) && it.lastModified()<stale }
+                ?.forEach { it.delete() }
             dir.listFiles()?.filter{cacheName.matches(it.name)}?.forEach { file ->
                 val pkg=runCatching {pm.getPackageArchiveInfo(file.path,0)}.getOrNull()
                 if(pkg!=null && pkg.packageName==host.packageName && pkg.longVersionCode<=code) file.delete()
@@ -50,7 +56,7 @@ internal class AppUpdates(private val host:Activity) {
         nonce=null
         resumeInstall=null
         if(idle && host.hasWindowFocus())run()
-        else show("请先保存游戏","请等当前回合和存档写入完成，处理未发送的草稿或弹窗，再从安卓设置继续安装。")
+        else show("请先保存游戏","请等当前回合和存档写入完成，保存 API 配置并处理草稿和弹窗，再从安卓设置继续安装。")
     }
     private fun whenIdle(action:()->Unit) {
         val key=java.util.UUID.randomUUID().toString()
@@ -129,7 +135,8 @@ internal class AppUpdates(private val host:Activity) {
                     require(v.code>currentCode && v.code<=latest && v.bytes in 1..UpdatePatch.MAX_APK &&
                         v.length in 1..UpdatePatch.MAX_PATCH && v.title.matches(Regex("[a-zA-Z0-9.-]{1,36}")) &&
                         listOf(v.hash,v.base,v.diff).all{hex.matches(it)})
-                    val notes=step.optString("notes").take(380)
+                    val notes=step.optString("notes").take(380) +
+                        if(v.code<latest) "\n\n这是过渡版本，安装后请再检查一次更新。" else ""
                     val amount=if(v.length<1048576) ("${(v.length+1023)/1024} KiB") else ("%.1f MiB".format(v.length/1048576.0))
                     ui(id) {
                         show("更新至 "+v.title, start+"   ·   下载 "+amount+"\n\n"+notes+
@@ -167,7 +174,7 @@ internal class AppUpdates(private val host:Activity) {
                 check(folder.isDirectory||folder.mkdirs())
                 val target=File(folder,v.hash+".apk")
                 if (!target.isFile || !verify(target,v)) {
-                    folder.listFiles()?.filter { it!=target && cacheName.matches(it.name) }?.forEach{ it.delete() }
+                    folder.listFiles()?.filter { cacheName.matches(it.name) }?.forEach{ it.delete() }
                     check(folder.usableSpace>v.length+v.bytes*2+64*1024*1024)
                     val data=File.createTempFile("patch-",".gz",host.cacheDir)
                     patch=data

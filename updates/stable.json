@@ -1,7 +1,7 @@
 {
   "format": 1,
   "package": "app.yinqi.android.full",
-  "latest": 20200,
+  "latest": 20300,
   "steps": [
     {
       "from": 20100,
@@ -13,6 +13,28 @@
       "patch": "44251a8acefdf8599bdb3370b0da7a960a467698d3c94dfedbe93fd6dd381df1",
       "length": 493894,
       "notes": "开局和继续页新增连接、更新、存档和界面说明，优化窄屏按钮、横屏和软键盘下的触控布局。"
+    },
+    {
+      "from": 20200,
+      "code": 20201,
+      "version": "0.2.2.1",
+      "bytes": 511955097,
+      "sha256": "a84d2d1c7d0731d5ac3bc939358dd8c8d34d746aa329511a48979a5d5b5f09ca",
+      "base": "32b5f30378a1e85df72066f360b97035f8f54363e1d5566ce3cc41ec0dab49c0",
+      "patch": "9bcc72e0c6ef23764a11977ee713c700716090bdb1df41d8f8d2481f3a026bf7",
+      "length": 1724201,
+      "notes": "更新器升级，后续可在本机复用内置数据。安装后请重新打开游戏，再点一次安卓设置中的检查更新以取得 0.2.3 全部修复。"
+    },
+    {
+      "from": 20201,
+      "code": 20300,
+      "version": "0.2.3",
+      "bytes": 526168217,
+      "sha256": "49b9e5d7849b4e3e21768354b2105d475992b70575bf7d686500195f4eab6795",
+      "base": "a84d2d1c7d0731d5ac3bc939358dd8c8d34d746aa329511a48979a5d5b5f09ca",
+      "patch": "44cbb8e54dbe134e2c35e25515955cb3042acdbfbc1449de9c51c22b15592b58",
+      "length": 2033737,
+      "notes": "修复任务重复计数和跨档错写，保护存档、短文、后台提醒与绘图队列，改进局域网切换、世界书与地图事件。先保存进度，更新后点继续游戏。"
     }
   ]
 }

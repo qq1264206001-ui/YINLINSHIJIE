@@ -49,8 +49,69 @@ def combine(chunks):
             last=(src,dest,n)
     if last: yield last
 
-def instructions(base,target,public,approved=()):
+# 旧安装包中压缩的网页分包在虚拟偏移 1 GiB 以上。新包直接存储网页，
+# 以后只需复制原始区段。签名和重建结果仍按完整 APK 字节校验。
+WEB_START=1<<30
+WEB_PATH=re.compile(r"assets/game/assets/[a-zA-Z0-9_.-]+[.](?:js|css)")
+
+def web_parts(z):
+    slots={}
+    pos=WEB_START
+    for item in sorted(z.infolist(),key=lambda e:e.filename):
+        if WEB_PATH.fullmatch(item.filename):
+            need(item.file_size<=16*1024*1024 and item.filename not in slots,"invalid web part")
+            slots[item.filename]=pos
+            pos+=item.file_size
+    need(len(slots)<=512 and pos-WEB_START<=64*1024*1024,"web resources too large")
+    return slots
+
+def file_key(name):
+    return re.sub(r'-[A-Za-z0-9_-]{8}(?=\.(js|css)$)','',name)
+
+def matched(old,new,src,dest):
+    # 查找锚点后向两侧扩展。限制查表次数，不对重复字符串执行二次方搜索。
+    width=32
+    table={old[i:i+width]:i for i in range(0,len(old)-width+1,24)}
+    i=cursor=0
+    while i+width<=len(new):
+        start=table.get(new[i:i+width])
+        if start is None:
+            i+=1
+            continue
+        left=i
+        while left>cursor and start>0 and new[left-1]==old[start-1]:
+            start-=1
+            left-=1
+        length=i-left+width
+        limit=min(len(new)-left,len(old)-start)
+        while length+4096<=limit and new[left+length:left+length+4096]==old[start+length:start+length+4096]:
+            length+=4096
+        while length<limit and new[left+length]==old[start+length]:
+            length+=1
+        if length<72:
+            i+=1
+            continue
+        if left>cursor:
+            yield (-1,dest+cursor,left-cursor)
+        yield (src+start,dest+left,length)
+        cursor=i=left+length
+    if cursor<len(new):
+        yield (-1,dest+cursor,len(new)-cursor)
+
+def reuse(z1,z2,slots,item,pos,old,virtual):
+    candidates=[name for name in slots if file_key(name)==file_key(item.filename)]
+    need(item.compress_type==zipfile.ZIP_STORED and candidates,"no matching stored web part")
+    origin=min(candidates,key=lambda name:abs(z1.getinfo(name).file_size-item.file_size))
+    previous=z1.getinfo(origin)
+    base=offset(old,previous) if previous.compress_type==zipfile.ZIP_STORED else slots[origin]
+    before=z1.read(previous)
+    if base>=WEB_START:
+        virtual[base]=before
+    return list(matched(before,z2.read(item),base,pos))
+
+def instructions(base,target,public,approved=(),virtual=None):
     with base.open("rb") as old,target.open("rb") as new,zipfile.ZipFile(base) as z1,zipfile.ZipFile(target) as z2:
+        slots=web_parts(z1) if virtual is not None else {}
         known={}
         local_headers={}
         for item in z1.infolist():
@@ -77,6 +138,20 @@ def instructions(base,target,public,approved=()):
                          (item.filename.startswith("assets/game/assets/") and item.filename.endswith((".js",".css")) and
                           hashlib.sha256(z2.read(item)).hexdigest() in approved),
                          "Review private changes before distribution: "+item.filename)
+                if slots and WEB_PATH.fullmatch(item.filename):
+                    ops=reuse(z1,z2,slots,item,pos,old,virtual)
+                    added=sum(amount for src,_,amount in ops if src==-1)
+                    need(n<=65536 or added<n//2, "too much new web code, review separately: "+item.filename)
+                    print("web:",item.filename,"changed",added,"of",n)
+                    yield from ops
+                    p=pos+n
+                    continue
+                if item.filename=="classes.dex" and "classes.dex" in z1.namelist():
+                    prev=z1.getinfo("classes.dex")
+                    if prev.compress_type==item.compress_type==zipfile.ZIP_STORED:
+                        yield from matched(z1.read(prev),z2.read(item),offset(old,prev),pos)
+                        p=pos+n
+                        continue
                 print("new:",item.filename,n)
                 continue
             if pos>p: yield (-1,p,pos-p)
@@ -101,6 +176,7 @@ def main():
     parser.add_argument("out",type=Path)
     parser.add_argument("--notes",required=True)
     parser.add_argument("--previous",type=Path,help="Existing stable.json to keep upgrade paths")
+    parser.add_argument("--reuse-web",action="store_true",help="Reuse installed web parts (requires versionCode 20201+)")
     parser.add_argument("--lab",action="store_true")
     parser.add_argument("--reviewed-web-sha256",action="append",default=[],help="Permit only an individually reviewed public JS/CSS asset by SHA-256")
     args=parser.parse_args()
@@ -116,7 +192,10 @@ def main():
         need(prior["format"]==1 and prior["package"]==pkg and prior["latest"]==old,"wrong previous channel")
         steps.extend(prior["steps"])
         need(all(step["sha256"]==sha(base) for step in steps if step["code"]==old),"different starting APK")
-    ops=list(combine(instructions(base,target,not args.lab,args.reviewed_web_sha256)))
+    need(not args.reuse_web or old>=20201,"installed updater cannot read expanded web parts")
+    virtual={} if args.reuse_web else None
+    ops=list(combine(instructions(base,target,not args.lab,args.reviewed_web_sha256,virtual)))
+    marker=b"YQQ2" if any(src>=WEB_START for src,_,_ in ops) else b"YQQ1"
     need(len(ops)<=75000,"too many pieces")
     args.out.mkdir(parents=True,exist_ok=False)
     for step in steps:
@@ -127,7 +206,7 @@ def main():
         shutil.copyfile(file,args.out/file.name)
     tmp=args.out/"new.gz"
     with tmp.open("xb") as raw,gzip.GzipFile(filename="",fileobj=raw,mode="wb",mtime=0,compresslevel=9) as f,target.open("rb") as new:
-        f.write(struct.pack(">4si",b"YQQ1",len(ops)))
+        f.write(struct.pack(">4si",marker,len(ops)))
         for src,dest,n in ops:
             f.write(struct.pack(">ii",src,n))
             if src==-1:
@@ -138,11 +217,15 @@ def main():
     # Read the compressed instructions again and compare the exact resulting APK hash.
     result=hashlib.sha256()
     with gzip.open(tmp) as f,base.open("rb") as old_file:
-        need(f.read(8)==struct.pack(">4si",b"YQQ1",len(ops)),"header")
+        need(f.read(8)==struct.pack(">4si",marker,len(ops)),"header")
         for src,dest,n in ops:
             need(f.read(8)==struct.pack(">ii",src,n),"invalid instruction")
-            if src>=0:old_file.seek(src)
-            data=(f if src==-1 else old_file).read(n)
+            if src>=WEB_START:
+                begin=max(p for p in virtual if p<=src)
+                data=virtual[begin][src-begin:src-begin+n]
+            else:
+                if src>=0:old_file.seek(src)
+                data=(f if src==-1 else old_file).read(n)
             need(len(data)==n,"truncated data")
             result.update(data)
         need(not f.read(1),"trailing data")

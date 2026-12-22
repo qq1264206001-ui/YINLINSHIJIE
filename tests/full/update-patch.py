@@ -209,6 +209,27 @@ class UpdateTests(unittest.TestCase):
         self.assertEqual(digest(second.parent / name), step["patch"])
         self.verify_files(self.base, self.target, second.parent / (steps[-1]["patch"] + ".gz"), second)
 
+    def test_reuse_compressed_script_and_reject_unknown_source(self):
+        coded = random.Random(81).randbytes(BLOCK) + b"fixture-local-content" * 2200
+        updated = b"intro" + coded[:30000] + b"small-change" + coded[30000:]
+        with zipfile.ZipFile(self.base,"w") as z:
+            z.writestr("assets/game/assets/main-abcdefgh.js",coded,compress_type=zipfile.ZIP_DEFLATED)
+        with zipfile.ZipFile(self.target,"w") as z:
+            z.writestr("assets/game/assets/main-ijklmnop.js",updated)
+        options = ("--reuse-web","--reviewed-web-sha256",hashlib.sha256(updated).hexdigest())
+        with self.assertRaisesRegex(ValueError,"installed updater"):
+            self.generate(old=20200,code=20300,extra=options)
+        manifest=self.generate(old=20201,code=20300,extra=options)
+        diff=next(manifest.parent.glob("*.gz"))
+        raw=gzip.decompress(diff.read_bytes())
+        self.assertEqual(raw[:4],b"YQQ2")
+        self.assertLess(len(raw),2048)
+        self.assertNotIn(b"fixture-local-content"*3,raw)
+        self.verify_files(self.base,self.target,diff,manifest)
+        for start in (maker.WEB_START+len(coded)-1,2147483647):
+            diff.write_bytes(gzip.compress(struct.pack(">4siii",b"YQQ2",1,start,2)))
+            self.apply_patch(2,reject=("IllegalArgumentException",))
+
     def test_generator_rejects_unrelated_builds_and_private_changes(self):
         self.archive(self.base, 1)
         self.archive(self.target, 2, custom=b"changed")
