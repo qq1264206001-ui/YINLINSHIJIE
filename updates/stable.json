@@ -1,0 +1,18 @@
+{
+  "format": 1,
+  "package": "app.yinqi.android.full",
+  "latest": 20200,
+  "steps": [
+    {
+      "from": 20100,
+      "code": 20200,
+      "version": "0.2.2",
+      "bytes": 511951001,
+      "sha256": "32b5f30378a1e85df72066f360b97035f8f54363e1d5566ce3cc41ec0dab49c0",
+      "base": "f01e0eef17beeb300e49fe96009d0511b98aef7ca0852753ff0fd46ab1d4df7e",
+      "patch": "44251a8acefdf8599bdb3370b0da7a960a467698d3c94dfedbe93fd6dd381df1",
+      "length": 493894,
+      "notes": "开局和继续页新增连接、更新、存档和界面说明，优化窄屏按钮、横屏和软键盘下的触控布局。"
+    }
+  ]
+}
