@@ -1,7 +1,7 @@
 {
   "format": 1,
   "package": "app.yinqi.android.full",
-  "latest": 20900,
+  "latest": 21000,
   "steps": [
     {
       "from": 20100,
@@ -101,6 +101,17 @@
       "patch": "57084bd61a1040b358736bc80e9e75c528b8ead6429dba91045b0300d50e7419",
       "length": 1037752,
       "notes": "修复长档连续回退错位、跨日结算、旧记忆与未选行动混入、索引滞后及结算报告错行，保护人物库存。请先保存并退出编辑。"
+    },
+    {
+      "from": 20900,
+      "code": 21000,
+      "version": "0.2.10",
+      "bytes": 526336153,
+      "sha256": "102fbf4a3d85cb733f534b6705d3ae762aa0bffebf721e774de2357868ec724b",
+      "base": "827421284a3f98e10daa5bd28c4c1643febcc8f3bb072e5105ff37beb8fb1c3f",
+      "patch": "fb1330b6536dd0b914fb079deb40d7abe3e458cb51ec485966834b31f0a0ecff",
+      "length": 740521,
+      "notes": "修复在设置中点错误或复制报告误触关闭的问题。长错误可换行查看，返回先收起详情，未保存的修改使用游戏内确认框。"
     }
   ]
 }
