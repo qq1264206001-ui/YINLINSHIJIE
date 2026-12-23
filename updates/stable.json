@@ -1,7 +1,7 @@
 {
   "format": 1,
   "package": "app.yinqi.android.full",
-  "latest": 21600,
+  "latest": 21700,
   "steps": [
     {
       "from": 20100,
@@ -178,6 +178,17 @@
       "patch": "9dff05753d19c55c23621724fe13f37f0d733034bd36cee14e649b6f14907dcb",
       "length": 1898632,
       "notes": "电脑专用转发支持各聊天通道及流式正文断线取回。正文不自动重发。开启后台提醒后保护延续至记忆和向量处理，自动索引可在恢复联网、重新进档时补缺。需配套电脑端，第三方直连接口不支持断点取回。"
+    },
+    {
+      "from": 21600,
+      "code": 21700,
+      "version": "0.2.17",
+      "bytes": 526426266,
+      "sha256": "0b14d205c9a6b10d3be30dfc06d529c97e6f6b47058ac866cbb40ec7ee83b814",
+      "base": "aadd8189619ee5c60dc47e1f5fc64b5ba72a474104c41edae9dee46edb491de2",
+      "patch": "fbee9a2594dccd0b0a714d9bbfc472c6c50bb7b7b3a8b8701551351c7cb35592",
+      "length": 1955266,
+      "notes": "正文和 MVU 保存成功就提醒可以阅读。记忆提炼、自动向量索引和小手机自动消息等回到前台再请求，手动聊天照常。切换前后台不会自动重发正文。"
     }
   ]
 }
