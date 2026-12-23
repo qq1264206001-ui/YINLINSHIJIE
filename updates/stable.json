@@ -1,7 +1,7 @@
 {
   "format": 1,
   "package": "app.yinqi.android.full",
-  "latest": 20700,
+  "latest": 20800,
   "steps": [
     {
       "from": 20100,
@@ -79,6 +79,17 @@
       "patch": "22115dbca52c4e7faeda1ef224c2e6de59b3a58b17193e8a3245cd2f685ba0d0",
       "length": 888826,
       "notes": "修复图库误清理和绘图参数丢失、旧设置误删新密钥、导入重试重新开启记忆服务、开局存储误报和结算草稿被覆盖。拦截异常回放重复扣物。请先保存并退出编辑。"
+    },
+    {
+      "from": 20700,
+      "code": 20800,
+      "version": "0.2.8",
+      "bytes": 526315673,
+      "sha256": "0dd47860f7acd1b1c8af9bc2e81ed61fa70a7f00e35a9f3c18546187e4cd4c60",
+      "base": "4465a15ccbdddbe230335a3191c46e7029e66f1235d0caa027e71b7658a8a79e",
+      "patch": "05f75817c5c49f4aef43f5f3e1b6f67a9ab14b9e2a105c88c486cf4e25fd6293",
+      "length": 858698,
+      "notes": "修复换场景后召回记录消失、删楼后变量重跑起点丢失、错误回包误写正文和记忆、变量未写回时误报完成。请先保存并退出编辑。"
     }
   ]
 }
