@@ -1,7 +1,7 @@
 {
   "format": 1,
   "package": "app.yinqi.android.full",
-  "latest": 20500,
+  "latest": 20600,
   "steps": [
     {
       "from": 20100,
@@ -57,6 +57,17 @@
       "patch": "32a0afc4c8aecec07a5ceb6d10443be38772e4ec4fdf2feee804c087540019c3",
       "length": 877579,
       "notes": "修复重选后长档回退余额、世界书关键词和冷却、双预设历史、记忆换址、群聊保存、地图刷新、任务撤回、绘图队列、后台失败提醒与系统返回。请先保存进度后更新。"
+    },
+    {
+      "from": 20500,
+      "code": 20600,
+      "version": "0.2.6",
+      "bytes": 526311577,
+      "sha256": "a3f0dcce1c01819fa6de4ead41ea339fa6d209bcc24136636f0bdf93b9d4acc7",
+      "base": "b200d9e47908a7f503d00ad5ddc2693894f45608176054726a18b985de72f83a",
+      "patch": "dac3ddaec040640bcfc30ed1e8164967bcab83f1a386856c189fe10d49d39222",
+      "length": 875980,
+      "notes": "修复坏档覆盖、回退余额归零、任务跨级奖励与撤回、错误回包误结算，以及好友申请、备注、置顶和手机备份保存失败。请先保存并退出编辑。"
     }
   ]
 }
