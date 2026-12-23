@@ -1,7 +1,7 @@
 {
   "format": 1,
   "package": "app.yinqi.android.full",
-  "latest": 20800,
+  "latest": 20900,
   "steps": [
     {
       "from": 20100,
@@ -90,6 +90,17 @@
       "patch": "05f75817c5c49f4aef43f5f3e1b6f67a9ab14b9e2a105c88c486cf4e25fd6293",
       "length": 858698,
       "notes": "修复换场景后召回记录消失、删楼后变量重跑起点丢失、错误回包误写正文和记忆、变量未写回时误报完成。请先保存并退出编辑。"
+    },
+    {
+      "from": 20800,
+      "code": 20900,
+      "version": "0.2.9",
+      "bytes": 526327961,
+      "sha256": "827421284a3f98e10daa5bd28c4c1643febcc8f3bb072e5105ff37beb8fb1c3f",
+      "base": "0dd47860f7acd1b1c8af9bc2e81ed61fa70a7f00e35a9f3c18546187e4cd4c60",
+      "patch": "57084bd61a1040b358736bc80e9e75c528b8ead6429dba91045b0300d50e7419",
+      "length": 1037752,
+      "notes": "修复长档连续回退错位、跨日结算、旧记忆与未选行动混入、索引滞后及结算报告错行，保护人物库存。请先保存并退出编辑。"
     }
   ]
 }
