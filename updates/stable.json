@@ -1,7 +1,7 @@
 {
   "format": 1,
   "package": "app.yinqi.android.full",
-  "latest": 20600,
+  "latest": 20700,
   "steps": [
     {
       "from": 20100,
@@ -68,6 +68,17 @@
       "patch": "dac3ddaec040640bcfc30ed1e8164967bcab83f1a386856c189fe10d49d39222",
       "length": 875980,
       "notes": "修复坏档覆盖、回退余额归零、任务跨级奖励与撤回、错误回包误结算，以及好友申请、备注、置顶和手机备份保存失败。请先保存并退出编辑。"
+    },
+    {
+      "from": 20600,
+      "code": 20700,
+      "version": "0.2.7",
+      "bytes": 526311577,
+      "sha256": "4465a15ccbdddbe230335a3191c46e7029e66f1235d0caa027e71b7658a8a79e",
+      "base": "a3f0dcce1c01819fa6de4ead41ea339fa6d209bcc24136636f0bdf93b9d4acc7",
+      "patch": "22115dbca52c4e7faeda1ef224c2e6de59b3a58b17193e8a3245cd2f685ba0d0",
+      "length": 888826,
+      "notes": "修复图库误清理和绘图参数丢失、旧设置误删新密钥、导入重试重新开启记忆服务、开局存储误报和结算草稿被覆盖。拦截异常回放重复扣物。请先保存并退出编辑。"
     }
   ]
 }
