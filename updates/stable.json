@@ -1,7 +1,7 @@
 {
   "format": 1,
   "package": "app.yinqi.android.full",
-  "latest": 21100,
+  "latest": 21200,
   "steps": [
     {
       "from": 20100,
@@ -123,6 +123,17 @@
       "patch": "791a4bc8baba4898e002d5dabddb7730081fcf95ec4c679fd7ac41976a4a2dfc",
       "length": 2098668,
       "notes": "通道、预设等单选列表与提示框改用游戏风格，修复小手机遮罩误触和预设、世界书焦点穿透。独立通道可从 MVU 填入配置，预设标出实际开关状态。"
+    },
+    {
+      "from": 21100,
+      "code": 21200,
+      "version": "0.2.12",
+      "bytes": 526360729,
+      "sha256": "8b5ec92c8ac1eff544996eed3af286d1b2b07cf7835bf064e07fd677992d950a",
+      "base": "446b1dfdb03deb6f46a8068e30f4a2c93436b3dbb49d112bc4329cdba27ffa2c",
+      "patch": "ddfb1ad2551a9b1be3f6363ed63154eb52872a5a2a14c95e96fac67cfe5313fd",
+      "length": 868622,
+      "notes": "「正文 API」新增「正文流式传输」，默认关闭。开启后可边收边看开场与回合正文，收完再结算。独立 MVU 和其他通道保持原样。"
     }
   ]
 }
