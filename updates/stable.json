@@ -1,7 +1,7 @@
 {
   "format": 1,
   "package": "app.yinqi.android.full",
-  "latest": 21200,
+  "latest": 21300,
   "steps": [
     {
       "from": 20100,
@@ -134,6 +134,17 @@
       "patch": "ddfb1ad2551a9b1be3f6363ed63154eb52872a5a2a14c95e96fac67cfe5313fd",
       "length": 868622,
       "notes": "「正文 API」新增「正文流式传输」，默认关闭。开启后可边收边看开场与回合正文，收完再结算。独立 MVU 和其他通道保持原样。"
+    },
+    {
+      "from": 21200,
+      "code": 21300,
+      "version": "0.2.13",
+      "bytes": 526381209,
+      "sha256": "543ccee1ccb992bd23a3751eb13c60a94a0c922a47eb5f2ddcadbb02645aa2e7",
+      "base": "8b5ec92c8ac1eff544996eed3af286d1b2b07cf7835bf064e07fd677992d950a",
+      "patch": "e91e80a6f3c7f0347f25ca3eefc65127b41ad178499a997141bf7d910c71c602",
+      "length": 2140121,
+      "notes": "适配窄屏世界书，补全角色对白气泡，小手机图标显示未读数和好友申请。改进正文与独立结算后台传输。MVU 后台断线请在 2 分钟内返回游戏，正文不会自动重发。"
     }
   ]
 }
