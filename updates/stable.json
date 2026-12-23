@@ -1,7 +1,7 @@
 {
   "format": 1,
   "package": "app.yinqi.android.full",
-  "latest": 21000,
+  "latest": 21100,
   "steps": [
     {
       "from": 20100,
@@ -112,6 +112,17 @@
       "patch": "fb1330b6536dd0b914fb079deb40d7abe3e458cb51ec485966834b31f0a0ecff",
       "length": 740521,
       "notes": "修复在设置中点错误或复制报告误触关闭的问题。长错误可换行查看，返回先收起详情，未保存的修改使用游戏内确认框。"
+    },
+    {
+      "from": 21000,
+      "code": 21100,
+      "version": "0.2.11",
+      "bytes": 526352537,
+      "sha256": "446b1dfdb03deb6f46a8068e30f4a2c93436b3dbb49d112bc4329cdba27ffa2c",
+      "base": "102fbf4a3d85cb733f534b6705d3ae762aa0bffebf721e774de2357868ec724b",
+      "patch": "791a4bc8baba4898e002d5dabddb7730081fcf95ec4c679fd7ac41976a4a2dfc",
+      "length": 2098668,
+      "notes": "通道、预设等单选列表与提示框改用游戏风格，修复小手机遮罩误触和预设、世界书焦点穿透。独立通道可从 MVU 填入配置，预设标出实际开关状态。"
     }
   ]
 }
