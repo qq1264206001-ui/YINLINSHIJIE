@@ -1,7 +1,7 @@
 {
   "format": 1,
   "package": "app.yinqi.android.full",
-  "latest": 21900,
+  "latest": 22000,
   "steps": [
     {
       "from": 20100,
@@ -211,6 +211,17 @@
       "patch": "c5dc8e12319de4fd36de3f22917d9ff294e411d9203da932e8d1b495d5629267",
       "length": 715914,
       "notes": "修复世界推演和续写未单独绑定时不识别转发域名、部分通道测试路径不一致的问题。小手机支持已保存并启用的免钥转发配置，写词失败不自动重发。经典任务停用后不再请求模型。"
+    },
+    {
+      "from": 21900,
+      "code": 22000,
+      "version": "0.2.20",
+      "bytes": 526454938,
+      "sha256": "a97849432292dbf29a81db5c30e237d6b5e56c5a6affaddcf0e442b90f98a28c",
+      "base": "ed4f14d459276bb7bb974b56dd380781454ec5f08df7cb83b6d372c2eae8acc9",
+      "patch": "17e14371b96a8de86e5bf9bf431272e09aa935a2e451fac8564d91b07afb79fd",
+      "length": 1002113,
+      "notes": "正文与 MVU 保存成功后再启动本轮自动任务。结算失败先暂停，补结算不重发正文。API 运行可手动重试记忆提炼、索引、小手机与行动等失败任务。"
     }
   ]
 }
