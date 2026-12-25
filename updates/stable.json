@@ -1,7 +1,7 @@
 {
   "format": 1,
   "package": "app.yinqi.android.full",
-  "latest": 22200,
+  "latest": 22300,
   "steps": [
     {
       "from": 20100,
@@ -244,6 +244,17 @@
       "patch": "4bf83c3518bfdeecb12f1774a11f48351894ff07f22a051e7979264cf8f17877",
       "length": 1713916,
       "notes": "修复读取 OpenAI 官方模型时忽略安卓系统代理导致的超时。记忆提炼和压缩可先读列表再选模型，同一官方聊天接口按系统选路。本机、局域网、电脑转发和存档保持不变。"
+    },
+    {
+      "from": 22200,
+      "code": 22300,
+      "version": "0.2.23",
+      "bytes": 526467226,
+      "sha256": "75a316f4dfb477fa8344eab991b7646afe50bc171f5ae47d4a50906035903b6d",
+      "base": "11d04b16804242e32cd2e52b625b9488ce8abbfc69915970ae3669e47c7cb153",
+      "patch": "59cf59a9b4cbddd5e36c2864c100cb415eca69e386106e96e0fe9a12681b6f6d",
+      "length": 1679446,
+      "notes": "修复 OpenAI 官方 GPT-6 Sol、Luna 的连接测试、记忆提炼和压缩请求。测试失败时提示参数、权限或额度原因。电脑转发与本地地址沿用原参数。"
     }
   ]
 }
