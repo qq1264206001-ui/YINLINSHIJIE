@@ -1,7 +1,7 @@
 {
   "format": 1,
   "package": "app.yinqi.android.full",
-  "latest": 22300,
+  "latest": 22400,
   "steps": [
     {
       "from": 20100,
@@ -255,6 +255,17 @@
       "patch": "59cf59a9b4cbddd5e36c2864c100cb415eca69e386106e96e0fe9a12681b6f6d",
       "length": 1679446,
       "notes": "修复 OpenAI 官方 GPT-6 Sol、Luna 的连接测试、记忆提炼和压缩请求。测试失败时提示参数、权限或额度原因。电脑转发与本地地址沿用原参数。"
+    },
+    {
+      "from": 22300,
+      "code": 22400,
+      "version": "0.2.24",
+      "bytes": 526471322,
+      "sha256": "43101f894769d09cae6db15bee52baa98d50cf869050a931043d6e82251b6850",
+      "base": "75a316f4dfb477fa8344eab991b7646afe50bc171f5ae47d4a50906035903b6d",
+      "patch": "0079427ba05bcee66be766d5d0cb118525ac14bb0df8dac055737ea3406611fa",
+      "length": 1769814,
+      "notes": "修复电脑已接单后，手机遇到短暂 TLS 握手中断就停止取回的问题。按原任务号重查，保留证书校验，不重复提交生成。报告显示重查次数和原因，取回失败不再误报为补丁解析失败。"
     }
   ]
 }
