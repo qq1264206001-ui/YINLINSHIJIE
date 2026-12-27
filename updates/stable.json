@@ -1,7 +1,7 @@
 {
   "format": 1,
   "package": "app.yinqi.android.full",
-  "latest": 22800,
+  "latest": 22900,
   "steps": [
     {
       "from": 20400,
@@ -541,6 +541,17 @@
       "patch": "5318a11b0561994a2e1ea0a645c7edea854495a1c1e7c906fff62e2ccad9f9aa",
       "length": 2053200,
       "notes": "修复 MVU 将服务错误当成变量补丁反复请求的问题。正文与辅助通道不再把服务错误原文带入报告。保护兼容界面角色外观保存，安装更新前提醒尚未应用的 API 配置。"
+    },
+    {
+      "from": 22800,
+      "code": 22900,
+      "version": "0.2.29",
+      "bytes": 526549146,
+      "sha256": "36e5987cb49dd16d971cd80c79cb52c50a5b7c89855e60fd98e00f87edaeda37",
+      "base": "169546b08e4e595215148d04baf6e01edd13551b5dd4197f1336f086b756c542",
+      "patch": "84d82816e0afa073ddf6a45a9e4aae0ec1486319b106e2a2238b4ef8d78702a7",
+      "length": 1947823,
+      "notes": "据点同步仅用已启用的专用通道。MVU 接单后延长同任务取回，避免重发。缩小兼容手机清理范围，导出后回读核对文件。"
     }
   ]
 }
