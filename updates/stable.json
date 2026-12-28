@@ -1,7 +1,7 @@
 {
   "format": 1,
   "package": "app.yinqi.android.full",
-  "latest": 22900,
+  "latest": 23000,
   "steps": [
     {
       "from": 20400,
@@ -552,6 +552,17 @@
       "patch": "84d82816e0afa073ddf6a45a9e4aae0ec1486319b106e2a2238b4ef8d78702a7",
       "length": 1947823,
       "notes": "据点同步仅用已启用的专用通道。MVU 接单后延长同任务取回，避免重发。缩小兼容手机清理范围，导出后回读核对文件。"
+    },
+    {
+      "from": 22900,
+      "code": 23000,
+      "version": "0.2.30",
+      "bytes": 527757646,
+      "sha256": "420a6cf8d9e0c21b2986c3bdef2d43a72c3764f511d8213f30115008c256ea97",
+      "base": "36e5987cb49dd16d971cd80c79cb52c50a5b7c89855e60fd98e00f87edaeda37",
+      "patch": "1d367c6cdf79e3c3929b19e376efae504d92e3b3d4f8a25550311b4f2320507b",
+      "length": 2342609,
+      "notes": "升级面板与小手机，修复跨日、任务、绘图和相册问题。记忆失败可单步重试、选择备用方案或暂停，避免自动重发正文。"
     }
   ]
 }
