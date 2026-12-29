@@ -1,7 +1,7 @@
 {
   "format": 1,
   "package": "app.yinqi.android.full",
-  "latest": 23100,
+  "latest": 23200,
   "steps": [
     {
       "from": 20400,
@@ -574,6 +574,17 @@
       "patch": "75c81396a44e6c61ef0ef10cf05fa711d620607ad8ddf4c12ea2a51a20a97b79",
       "length": 607632,
       "notes": "修复开启手动配图后底栏按钮挤在左侧、小手机无法点开的问题。配图状态和按钮单独一行，保留原有绘图和悬浮设置。"
+    },
+    {
+      "from": 23100,
+      "code": 23200,
+      "version": "0.2.32",
+      "bytes": 527761742,
+      "sha256": "d55b9a250ddad919c374b611549a6419dc605185401485cbaec4db1ba2e6e01e",
+      "base": "694b33604ad794732d9ea5885255e4057e3521bbc59cc4aad6d3811488a947ba",
+      "patch": "3d76ab001c3449a7bbc22c3c6bf7aa06f464e0ca3f4810fa88f951e4245b5162",
+      "length": 718537,
+      "notes": "修复小手机外面有提醒、打开后找不到来源的问题。应用、消息分类和折叠分组显示红色数字，经典界面补齐群聊未读提示。"
     }
   ]
 }
